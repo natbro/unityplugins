@@ -12,7 +12,16 @@ namespace Apple.CoreHaptics
         protected static ConcurrentDictionary<IntPtr, CHHapticPatternPlayer> PointerToPlayers = new ConcurrentDictionary<IntPtr, CHHapticPatternPlayer>();
         private CHException _lastOperationException;
         
+        /// <summary>
+        /// Handle to the native player, or <c>IntPtr.Zero</c> when there is none.
+        /// </summary>
+        /// <remarks>
+        /// Only native code produces a valid id. Every member of this type treats Zero as "no player" and does nothing,
+        /// which is what keeps the type safe to use on platforms with no Core Haptics library. Assigning an id that did
+        /// not come from native code defeats that.
+        /// </remarks>
         public IntPtr PlayerId;
+
         private CHHapticEngine _engine;
         
         public bool Muted
@@ -24,9 +33,18 @@ namespace Apple.CoreHaptics
             }
         }
         
+        /// <summary>
+        /// Wraps an existing native player. Normally obtained from <c>CHHapticEngine.MakePlayer</c> rather than constructed.
+        /// </summary>
+        /// <remarks>
+        /// A valid player id can only come from native code, so on a platform without the Core Haptics library there is no
+        /// such id and this refuses to adopt the one it was handed. Leaving <see cref="PlayerId"/> as Zero is what makes
+        /// every other member here fall through its existing guard and do nothing, instead of entering native code that
+        /// is not there and throwing DllNotFoundException.
+        /// </remarks>
         public CHHapticPatternPlayer(IntPtr existingPlayerId, CHHapticEngine engine)
         {
-            PlayerId = existingPlayerId;
+            PlayerId = CHInteropUtility.NativeLibraryAvailable ? existingPlayerId : IntPtr.Zero;
             _engine = engine;
         }
         

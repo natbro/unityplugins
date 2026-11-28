@@ -8,6 +8,13 @@ namespace Apple.UIFBG
 		
 		public UISelectionFeedbackGenerator()
 		{
+			// Every other member already no-ops on a zero pointer; without this guard the constructor would be the
+			// one place that enters native code on a platform that has no Core Haptics library.
+			if (!Apple.CoreHaptics.CHInteropUtility.NativeLibraryAvailable)
+			{
+				return;
+			}
+
 			_generatorPtr = UIFeedbackGeneratorInterface.CreateSelectionGenerator();
 		}
 
