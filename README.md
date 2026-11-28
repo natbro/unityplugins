@@ -1,13 +1,17 @@
-# Apple Unity Plug-Ins
+# Keep Simple's Enhanced Unity Plug-Ins for Apple Platforms
 
 
 ## Overview
-The Apple Unity Plug-Ins expose a selection of Apple platform frameworks to Unity developers.
+The [Apple Unity Plug-Ins project](https://github.com/apple/unityplugins) exposes a selection of Apple platform frameworks to Unity developers. It is well maintained and updated regularly by Apple, but only available to build from source. It also currently has some gaps and rough edges when being added into Unity projects targeting multiple platforms (like Windows or Android).
 
-To get started with integration of these plug-ins into your Unity projects, run `python3 build.py` and use the `.tgz` packages in the `Build/` directory. For a more detailed walkthrough, please check out the [Quick Start Guide](Documentation/Quickstart.md), which also includes introductions to each plug-in.
+This [Keep Simple](https://keepsimple.net) fork (maintained by a former member of the engineering team that open-sourced and shipped the original project) is the source backing the free-to-use ["Enhanced Plug-Ins for Apple Platforms"](https://assetstore.unity.com/packages/slug/436524) asset on the Unity Asset Store. This repository keeps up-to-date with Apple's origin project, adds a few additional useful plugins and samples, and makes the plugins simpler to use in Unity projects which target multiple platforms from their single code-base. If you like what you're using, [buy me a coffee](https://ko-fi.com/natbro).
 
-| [Home](README.md) | [Feedback](Documentation/Feedback.md) | [Quick Start Guide](Documentation/Quickstart.md) | [Build Script](Documentation/BuildScript.md) |
-| :---: | :---: | :---: | :---: |
+The easiest way to use these plugins is to simply add them to your project using the [Unity Asset Store](https://assetstore.unity.com). They are free, they come with terrific samples, and they have plenty of documentation.
+
+To get started integrating these plug-ins into your Unity projects, your best bet is to search for them in the Unity Asset Store. If you want to build those exact same versions from source, feel free to checkout this project to your Mac running a recent version of macOS with a recent Xcode installation. Then from your terminal run `python3 build.py` and use the `.tgz` packages in the `Build/` directory. For a more detailed walkthrough, please check out the [Quick Start Guide](Documentation/Quickstart.md), which also includes introductions to each plug-in.
+
+| [Home](README.md) | [Feedback](Documentation/Feedback.md) | [Quick Start Guide](Documentation/Quickstart.md) | [Build Script](Documentation/BuildScript.md) | [Redistribution](Documentation/Redistribution.md) |
+| :---: | :---: | :---: | :---: | :---: |
 
 | Plug-In | Description |
 | :------ | :---------- |

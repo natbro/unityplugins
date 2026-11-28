@@ -1,0 +1,30 @@
+# Publisher identity for redistributed builds of the Apple Unity Plug-Ins.
+#
+# release.py reads this file and hands it to upi_rebrand.py, which rewrites package identity inside a throwaway
+# git worktree. Nothing here is applied to the working tree, so the rename stays a build parameter rather than a
+# repository state and rebasing onto apple/unityplugins stays a clean rebase.
+#
+# Any field can be overridden on the command line. --no-rebrand ignores this file entirely and builds under
+# Apple's own identity, which is what you want when reproducing an upstream result.
+
+# Reverse-DNS UPM namespace, yielding net.keepsimple.unityplugin.core, .gamekit and the rest. The Unity Asset
+# Store locks a package namespace to a verified publisher, so this has to be one you control.
+package_prefix = "net.keepsimple.unityplugin"
+
+# Prefix for native framework bundle identifiers: net.keepsimple.AppleCoreNative-iOS. Deliberately shallower
+# than package_prefix, because "unityplugin" describes a UPM package and has no business in a CFBundleIdentifier.
+# This one is applied as an xcodebuild build setting (UPI_BUNDLE_PREFIX), so it needs no file edit at all.
+bundle_prefix = "net.keepsimple"
+
+# Recorded in every package.json. author_name is load-bearing: AppleUnityPackageIdentity.PackageAuthorName is
+# rewritten to match it, and if the two ever disagree the Editor silently stops associating native libraries with
+# their package, producing an Xcode project with no plug-in libraries linked.
+author_name = "Keep Simple"
+author_email = "support@keepsimple.net"
+author_url = "https://keepsimple.net"
+
+# displayName prefix. Empty means leave "Apple.Core", "Apple.GameController" and the rest alone, which is the
+# intent here: in a display name "Apple" names the platform these plug-ins target, not the publisher of the
+# package. Apache 2.0 section 6 withholds trademark rights for identifying *your* product, and keeping the
+# platform's name in a compatibility label is not that. Set it only if you want "Example.Core" instead.
+display_prefix = ""

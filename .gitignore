@@ -5,6 +5,14 @@
 # Build Output
 Build/
 TestBuilds/
+dist/
+dist-all/
+# release.py snapshots the working tree here; normally removed on exit, left behind if it is interrupted.
+.release-worktree/
+
+# Local working notes, not part of the published fork.
+commits.md
+unity-plugins-todo.md
 **/__pycache__/
 **/.DS_Store
 **/.idea/*

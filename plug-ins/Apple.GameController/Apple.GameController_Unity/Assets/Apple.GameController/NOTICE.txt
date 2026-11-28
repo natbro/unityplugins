@@ -1,0 +1,65 @@
+Apple Unity Plug-Ins
+Copyright 2020-2025 Apple, Inc.
+
+This product includes software developed by Apple, Inc., licensed under the
+Apache License, Version 2.0. A copy of the license is in LICENSE.txt and in
+each distributed package.
+
+Apple, Game Center, GameKit, PHASE, SF Symbols, and the names of Apple's
+operating systems are trademarks of Apple Inc. The Apache License does not
+grant permission to use them (section 6). Anyone redistributing this software
+may describe what it is compatible with, but must not use Apple's marks to
+identify their own product or imply Apple's endorsement.
+
+--------------------------------------------------------------------------------
+Third-party components distributed inside these packages
+--------------------------------------------------------------------------------
+
+SimpleJSON
+  Distributed in: Apple.CoreHaptics (Source/UnityJSON/)
+  Copyright (c) 2012-2017 Markus Goebel
+  Copyright (c) 2017 adragonite
+  Licensed under the MIT License. See Source/UnityJSON/LICENSE.
+
+UnityPickers
+  Distributed in: Apple.CoreHaptics (Editor/UnityPickers/), Apple.PHASE (Editor/UnityPickers/)
+  Copyright (c) 2018 My.com B.V.
+  Licensed under the MIT License. See the LICENSE file in each folder.
+
+xNode
+  Distributed in: Apple.PHASE (xNode/)
+  Copyright (c) 2017 Thor Brigsted
+  Licensed under the MIT License. See xNode/LICENSE.md.
+
+Kenney Input Prompts
+  Distributed in: Apple.GameController, as the optional "Kenney Input Glyphs" sample
+    (Samples~/Kenney Input Glyphs/). Not part of a default package install; a project
+    receives these files only by importing the sample through the Package Manager.
+  Created by Kenney (www.kenney.nl)
+  Released under Creative Commons Zero (CC0 1.0), a public domain dedication. Free for
+    commercial use with no attribution requirement; crediting Kenney is appreciated but
+    optional. See the sample's "Kenney License.txt".
+  A curated subset of the full pack, covering the inputs GCControllerInputName addresses.
+  The console button symbols depicted are trademarks of their respective platform holders.
+  CC0 covers Kenney's artwork and grants no rights in those marks. Showing them to indicate
+  which physical button to press is ordinary functional use.
+
+--------------------------------------------------------------------------------
+Not distributed
+--------------------------------------------------------------------------------
+
+The Apple.GameController development project contains a copy of Unity's
+TextMesh Pro under Assets/TextMesh Pro/, used by that project's demo scenes.
+It sits outside the packed package root and is not part of any distributed
+package. It is licensed by Unity Technologies, not under Apache 2.0, and must
+not be redistributed. Confirm it stays excluded if you change how packages are
+assembled; see Documentation/Redistribution.md.
+
+--------------------------------------------------------------------------------
+Modifications
+--------------------------------------------------------------------------------
+
+Apache License 2.0 section 4(b) requires that modified files carry prominent
+notice that they were changed. Redistributors who modify these plug-ins should
+record their changes here, or in each plug-in's CHANGELOG.md, and identify
+themselves as the source of those modifications rather than Apple.

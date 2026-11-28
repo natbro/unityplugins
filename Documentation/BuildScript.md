@@ -35,6 +35,8 @@ When `stdin` is not a terminal -- a CI job, a cron task, or any invocation whose
 
 Piped input is still read, so `echo Y | python3 build.py` behaves as before. Prompts that normally re-ask on invalid input do not loop when input is not a terminal.
 
+For automated release builds, prefer [`release.py`](Redistribution.md#releasing), which drives this script with explicit arguments and verifies the packages afterwards.
+
 ## Advanced Usage
 
 Running `python3 build.py --help` will show the list of flags available for customizing the build process. What follows is a description of what each flag does and some example use cases.
