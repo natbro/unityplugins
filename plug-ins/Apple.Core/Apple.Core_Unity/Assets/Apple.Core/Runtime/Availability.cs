@@ -12,7 +12,42 @@ namespace Apple.Core
         private static extern RuntimeEnvironment AppleCore_GetRuntimeEnvironment();
 
         private static RuntimeEnvironment _runtimeEnvironment;
-        public static RuntimeEnvironment RuntimeEnvironment => _runtimeEnvironment.IsUnknown ? (_runtimeEnvironment = AppleCore_GetRuntimeEnvironment()) : _runtimeEnvironment;
+        private static bool _nativeLookupFailed;
+
+        /// <summary>
+        /// The operating system and version the game is currently running on.
+        /// </summary>
+        /// <remarks>
+        /// Reports <c>RuntimeOperatingSystem.Unknown</c> on platforms without the Apple.Core native library, which makes every
+        /// <c>Available</c> check return false and lets Apple-specific code paths compile and no-op on non-Apple targets.
+        /// </remarks>
+        public static RuntimeEnvironment RuntimeEnvironment => _runtimeEnvironment.IsUnknown ? QueryRuntimeEnvironment() : _runtimeEnvironment;
+
+        private static RuntimeEnvironment QueryRuntimeEnvironment()
+        {
+            // Platforms without the library can never answer, so never pay for the call. Platforms that have already failed
+            // the lookup once will fail it every time, so don't retry and don't repeat the warning. Otherwise keep the
+            // original behavior of re-querying while the answer is still Unknown, in case this runs before the library loads.
+            if (!InteropUtility.IsNativeLibraryAvailable || _nativeLookupFailed)
+            {
+                return default;
+            }
+
+            try
+            {
+                _runtimeEnvironment = AppleCore_GetRuntimeEnvironment();
+            }
+            catch (Exception exception) when (exception is DllNotFoundException || exception is EntryPointNotFoundException)
+            {
+                // The library is expected on this target but is missing, which usually means the plug-in's native libraries
+                // were never built or were not copied into the player. Degrade to Unknown rather than taking down startup.
+                _nativeLookupFailed = true;
+                _runtimeEnvironment = default;
+                Debug.LogWarning($"[Apple.Core Plug-In Runtime] Could not load the Apple.Core native library, so all Apple API availability checks will report unavailable. ({exception.Message})");
+            }
+
+            return _runtimeEnvironment;
+        }
 
         /// <summary>
         /// Use to ensure API methods are only called on platforms which support those calls.

@@ -2,13 +2,7 @@
     "name": "Apple.Core",
     "rootNamespace": "",
     "references": [],
-    "includePlatforms": [
-        "Editor",
-        "iOS",
-        "macOSStandalone",
-        "tvOS",
-        "VisionOS"
-    ],
+    "includePlatforms": [],
     "excludePlatforms": [],
     "allowUnsafeCode": false,
     "overrideReferences": false,
