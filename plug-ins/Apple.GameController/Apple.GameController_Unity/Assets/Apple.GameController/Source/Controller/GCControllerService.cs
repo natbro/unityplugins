@@ -1,6 +1,5 @@
 ﻿using System;
 using System.Collections.Generic;
-using System.Runtime.InteropServices;
 using System.Threading.Tasks;
 using AOT;
 using UnityEngine;
@@ -11,6 +10,17 @@ namespace Apple.GameController.Controller
     public delegate void ControllerConnectionStateChangedCallback(GCControllerHandle handle);
     #endregion
 
+    /// <summary>
+    /// Tracks connected game controllers and their input state.
+    /// </summary>
+    /// <remarks>
+    /// Controllers are read through an <c>IGameControllerBackend</c> selected by <c>GameControllerBackend</c>. On Apple
+    /// platforms that is the GameController framework; elsewhere it is the Unity Input System when that package is present,
+    /// and otherwise a backend that reports no controllers. This type therefore compiles and runs on every build target, so
+    /// game code calling it does not need platform directives. Features that not every backend can provide -- input glyphs,
+    /// battery state, wireless discovery -- degrade rather than fail; check the corresponding <c>Supports</c> property on
+    /// <c>GameControllerBackend.Current</c> when the difference matters.
+    /// </remarks>
     public static partial class GCControllerService
     {
         private static Dictionary<string, GCController> _controllers = new Dictionary<string, GCController>();
@@ -21,7 +31,15 @@ namespace Apple.GameController.Controller
         #region Initialize
         public static void Initialize()
         {
-            SetConnectionHandlers(OnControllerConnected, OnControllerDisconnected);
+            GameControllerBackend.Current.SetConnectionHandlers(OnControllerConnected, OnControllerDisconnected);
+        }
+
+        /// <summary>
+        /// Drops all tracked controllers. Call after replacing the backend so that stale handles are not polled.
+        /// </summary>
+        public static void Reset()
+        {
+            _controllers.Clear();
         }
 
         [MonoPInvokeCallback(typeof(ControllerConnectionStateChangedCallback))]
@@ -95,13 +113,7 @@ namespace Apple.GameController.Controller
         #endregion
 
         #region Start Wireless Discovery
-        [DllImport(InteropUtility.DLLName)]
-        private static extern void GameControllerWrapper_StartWirelessDiscovery(SuccessCallback onComplete);
-
         private static TaskCompletionSource<bool> _startWirelessDiscoveryTCS;
-
-        // Held for the same reason as the connection handlers, for as long as native has not called back.
-        private static readonly SuccessCallback _onWirelessDiscoveryComplete = OnWirelessDiscoveryComplete;
 
         public static Task StartWirelessDiscovery()
         {
@@ -110,89 +122,57 @@ namespace Apple.GameController.Controller
 
             _startWirelessDiscoveryTCS = new TaskCompletionSource<bool>();
 
-            GameControllerWrapper_StartWirelessDiscovery(_onWirelessDiscoveryComplete);
+            GameControllerBackend.Current.StartWirelessDiscovery().ContinueWith(_ =>
+            {
+                var tcs = _startWirelessDiscoveryTCS;
+                _startWirelessDiscoveryTCS = null;
+                tcs?.TrySetResult(true);
+            });
 
             return _startWirelessDiscoveryTCS.Task;
-        }
-
-        [MonoPInvokeCallback(typeof(SuccessCallback))]
-        private static void OnWirelessDiscoveryComplete()
-        {
-            _startWirelessDiscoveryTCS?.SetResult(true);
-            _startWirelessDiscoveryTCS = null;
         }
         #endregion
 
         #region Stop Wireless Discovery
-        [DllImport(InteropUtility.DLLName)]
-        private static extern void GameControllerWrapper_StopWirelessDiscovery();
-
         public static void StopWirelessDiscovery()
         {
-            GameControllerWrapper_StopWirelessDiscovery();
-        }
-        #endregion
-
-        #region Set Connection Handlers
-        [DllImport(InteropUtility.DLLName)]
-        private static extern void GameControllerWrapper_SetConnectionHandlers(ControllerConnectionStateChangedCallback onConnected, ControllerConnectionStateChangedCallback onDisconnected);
-
-        // Native code keeps these for the lifetime of the process. Nothing else references them once this method
-        // returns, so without a rooted reference the garbage collector is free to reclaim them and native is left
-        // calling through to freed memory.
-        private static ControllerConnectionStateChangedCallback _onControllerConnected;
-        private static ControllerConnectionStateChangedCallback _onControllerDisconnected;
-
-        private static void SetConnectionHandlers(ControllerConnectionStateChangedCallback onConnected, ControllerConnectionStateChangedCallback onDisconnected)
-        {
-            _onControllerConnected = onConnected;
-            _onControllerDisconnected = onDisconnected;
-
-            GameControllerWrapper_SetConnectionHandlers(_onControllerConnected, _onControllerDisconnected);
+            GameControllerBackend.Current.StopWirelessDiscovery();
         }
         #endregion
 
         #region Get Connected Controller Handles
-        [DllImport(InteropUtility.DLLName)]
-        private static extern GCGetConnectedControllersResponse GameControllerWrapper_GetConnectedControllers();
-
         public static GCControllerHandle[] GetConnectedControllerHandles()
         {
             // TODO: Instead of returning the handle, return a GCController based on the unique id...
-            var response = GameControllerWrapper_GetConnectedControllers();
-            return response.GetControllers();
+            return GameControllerBackend.Current.GetConnectedControllerHandles();
         }
         #endregion
 
         #region Poll Controller
-        [DllImport(InteropUtility.DLLName)]
-        private static extern GCControllerInputState GameControllerWrapper_PollController(string uniqueId);
-
         public static GCControllerInputState PollController(GCControllerHandle controllerHandle)
         {
-            return GameControllerWrapper_PollController(controllerHandle.UniqueId);
+            return GameControllerBackend.Current.PollController(controllerHandle);
         }
         #endregion
 
         #region Controller Light Color
-        [DllImport(InteropUtility.DLLName)]
-        private static extern void GameControllerWrapper_SetControllerLightColor(string uniqueId, float red, float green, float blue);
-
         public static void SetControllerLightColor(GCControllerHandle controllerHandle, float red, float green, float blue)
         {
-            GameControllerWrapper_SetControllerLightColor(controllerHandle.UniqueId, red, green, blue);
-            Debug.Log($"Setting controller {controllerHandle.UniqueId} to [{red}, {green}, {blue}]");
+            GameControllerBackend.Current.SetControllerLightColor(controllerHandle, red, green, blue);
         }
         #endregion
-        
-        #region Get Symbol for Input Name
-        [DllImport(InteropUtility.DLLName)]
-        private static extern GCGetSymbolForInputNameResponse GameControllerWrapper_GetSymbolForInputName(string uniqueId, GCControllerInputName inputName, GCControllerSymbolScale symbolScale, GCControllerRenderingMode renderingMode);
 
+        #region Get Symbol for Input Name
+        /// <summary>
+        /// Retrieves the glyph representing an input on this controller.
+        /// </summary>
+        /// <returns>
+        /// The glyph, or null when the current backend cannot supply one. Check
+        /// <c>GameControllerBackend.Current.SupportsSymbols</c> to distinguish that from a symbol that simply does not exist.
+        /// </returns>
         public static Texture2D GetSymbolForInputName(GCControllerHandle controllerHandle, GCControllerInputName inputName, GCControllerSymbolScale symbolScale, GCControllerRenderingMode renderingMode)
         {
-            var response = GameControllerWrapper_GetSymbolForInputName(controllerHandle.UniqueId, inputName, symbolScale, renderingMode);
-            return response.GetTexture();
+            return GameControllerBackend.Current.GetSymbolForInputName(controllerHandle, inputName, symbolScale, renderingMode);
         }
         #endregion
     }
