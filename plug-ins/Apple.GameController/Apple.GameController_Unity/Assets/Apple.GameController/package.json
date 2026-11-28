@@ -28,6 +28,11 @@
             "displayName": "Kenney Input Glyphs",
             "description": "CC0 controller glyph artwork (Kenney Input Prompts) for showing input prompts on platforms without SF Symbols.",
             "path": "Samples~/Kenney Input Glyphs"
+        },
+        {
+            "displayName": "On-Screen Controls",
+            "description": "A twin-stick touch control layout that produces a real controller, for testing on device. Requires com.unity.ugui.",
+            "path": "Samples~/Virtual Controls"
         }
     ]
 }
