@@ -22,14 +22,36 @@ To get started with integration of these plug-ins into your Unity projects, run 
 | Apple.StoreKit | Exposes Apple's StoreKit 2 framework to Unity developers, enabling in-app purchases, subscriptions, and transaction management with modern async/await patterns. |
 
 ## Minimum Supported OS Versions
+
+The version a plug-in's native library will load on. A game targeting this version or later can ship with the plug-in.
+
 | OS | Version |
 | :- | :------ |
-| iOS | 15.6 |
+| iOS | 15.0 |
 | macOS | 12.0 |
-| tvOS | 15.6 |
-| visionOS | 1.3 |
+| tvOS | 15.0 |
+| visionOS | 1.0 |
 | watchOS | not supported |
 
+Two plug-ins require more, because the frameworks they wrap do:
+
+| Plug-in | Requires |
+| :------ | :------- |
+| Apple.PHASE | tvOS 17.6 |
+| Apple.SpatialController | visionOS 26.0 |
+
+**This is a floor, not a feature list.** Individual APIs became available at different OS versions, and the plug-ins
+check for them at runtime rather than at compile time — see `Apple.Core`'s `Availability` class and the `Introduced`
+attributes throughout. A game running on the minimum version above gets a working plug-in, with the newer APIs
+reporting unavailable rather than crashing. That is what lets the floor stay low: raising it would not make anything
+work better, it would only stop the libraries loading on older devices.
+
+These minimums are defined once per plug-in, in its `.xcconfig` under `plug-ins/<name>/Native/`, and that is the only
+place to change them. A deployment target left undefined does not mean "no minimum" — it falls back to the SDK
+default, which is whatever the installed Xcode's newest OS is.
+
+Building the native libraries requires Xcode 15.0 or later for the SDKs, and Xcode 27 or later will not build a
+deployment target below iOS 15.0, tvOS 15.0 or macOS 12.0.
 
 ## Debug Symbols
 
