@@ -380,7 +380,6 @@
 					"@executable_path/Frameworks",
 					"@loader_path/Frameworks",
 				);
-				PRODUCT_BUNDLE_IDENTIFIER = "com.apple-plugins.GameControllerWrapper-visionOS";
 				PRODUCT_NAME = GameControllerWrapper;
 				PROVISIONING_PROFILE_SPECIFIER = "";
 				SDKROOT = xros;
@@ -408,7 +407,6 @@
 					"@executable_path/Frameworks",
 					"@loader_path/Frameworks",
 				);
-				PRODUCT_BUNDLE_IDENTIFIER = "com.apple-plugins.GameControllerWrapper-visionOS";
 				PRODUCT_NAME = GameControllerWrapper;
 				PROVISIONING_PROFILE_SPECIFIER = "";
 				SDKROOT = xros;
@@ -553,7 +551,6 @@
 					"@executable_path/Frameworks",
 					"@loader_path/Frameworks",
 				);
-				PRODUCT_BUNDLE_IDENTIFIER = "com.apple-plugins.GameControllerWrapper-iOS";
 				PRODUCT_NAME = GameControllerWrapper;
 				PROVISIONING_PROFILE_SPECIFIER = "";
 				SKIP_INSTALL = YES;
@@ -579,7 +576,6 @@
 					"@executable_path/Frameworks",
 					"@loader_path/Frameworks",
 				);
-				PRODUCT_BUNDLE_IDENTIFIER = "com.apple-plugins.GameControllerWrapper-iOS";
 				PRODUCT_NAME = GameControllerWrapper;
 				PROVISIONING_PROFILE_SPECIFIER = "";
 				SKIP_INSTALL = YES;
@@ -601,7 +597,6 @@
 					"@executable_path/../Frameworks",
 					"@loader_path/../Frameworks",
 				);
-				PRODUCT_BUNDLE_IDENTIFIER = "com.apple-plugins.GameControllerWrapper-macOS";
 				PRODUCT_NAME = GameControllerWrapper;
 				PROVISIONING_PROFILE_SPECIFIER = "";
 				SDKROOT = macosx;
@@ -625,7 +620,6 @@
 					"@executable_path/../Frameworks",
 					"@loader_path/../Frameworks",
 				);
-				PRODUCT_BUNDLE_IDENTIFIER = "com.apple-plugins.GameControllerWrapper-macOS";
 				PRODUCT_NAME = GameControllerWrapper;
 				PROVISIONING_PROFILE_SPECIFIER = "";
 				SDKROOT = macosx;
@@ -651,7 +645,6 @@
 					"@executable_path/Frameworks",
 					"@loader_path/Frameworks",
 				);
-				PRODUCT_BUNDLE_IDENTIFIER = "com.apple-plugins.GameControllerWrapper-tvOS";
 				PRODUCT_NAME = GameControllerWrapper;
 				PROVISIONING_PROFILE_SPECIFIER = "";
 				SDKROOT = appletvos;
@@ -678,7 +671,6 @@
 					"@executable_path/Frameworks",
 					"@loader_path/Frameworks",
 				);
-				PRODUCT_BUNDLE_IDENTIFIER = "com.apple-plugins.GameControllerWrapper-tvOS";
 				PRODUCT_NAME = GameControllerWrapper;
 				PROVISIONING_PROFILE_SPECIFIER = "";
 				SDKROOT = appletvos;

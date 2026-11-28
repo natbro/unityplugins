@@ -501,7 +501,6 @@
 				INFOPLIST_OUTPUT_FORMAT = XML;
 				INSTALL_PATH = "$(LOCAL_LIBRARY_DIR)/Frameworks";
 				MARKETING_VERSION = 1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = "com.apple-plugins.AppleAccessibility-iOS";
 				PRODUCT_NAME = AppleAccessibility;
 				SKIP_INSTALL = YES;
 				SUPPORTS_MACCATALYST = NO;
@@ -525,7 +524,6 @@
 				INFOPLIST_OUTPUT_FORMAT = XML;
 				INSTALL_PATH = "$(LOCAL_LIBRARY_DIR)/Frameworks";
 				MARKETING_VERSION = 1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = "com.apple-plugins.AppleAccessibility-iOS";
 				PRODUCT_NAME = AppleAccessibility;
 				SKIP_INSTALL = YES;
 				SUPPORTS_MACCATALYST = NO;
@@ -549,7 +547,6 @@
 				INFOPLIST_OUTPUT_FORMAT = XML;
 				INSTALL_PATH = "$(LOCAL_LIBRARY_DIR)/Frameworks";
 				MARKETING_VERSION = 1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = "com.apple-plugins.AppleAccessibility-tvOS";
 				PRODUCT_NAME = AppleAccessibility;
 				SDKROOT = appletvos;
 				SKIP_INSTALL = YES;
@@ -572,7 +569,6 @@
 				INFOPLIST_OUTPUT_FORMAT = XML;
 				INSTALL_PATH = "$(LOCAL_LIBRARY_DIR)/Frameworks";
 				MARKETING_VERSION = 1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = "com.apple-plugins.AppleAccessibility-tvOS";
 				PRODUCT_NAME = AppleAccessibility;
 				SDKROOT = appletvos;
 				SKIP_INSTALL = YES;

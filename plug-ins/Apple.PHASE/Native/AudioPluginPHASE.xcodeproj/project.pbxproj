@@ -637,7 +637,6 @@
 				LD_RUNPATH_SEARCH_PATHS = "@executable_path/Frameworks";
 				LIBRARY_SEARCH_PATHS = "";
 				ONLY_ACTIVE_ARCH = NO;
-				PRODUCT_BUNDLE_IDENTIFIER = "com.apple-plugins.AudioPluginPHASE-macOS";
 				PRODUCT_MODULE_NAME = AudioPluginPHASE;
 				PRODUCT_NAME = AudioPluginPHASE;
 				PROVISIONING_PROFILE_SPECIFIER = "";
@@ -670,7 +669,6 @@
 				INSTALL_PATH = /Plugins/MacOS;
 				LD_RUNPATH_SEARCH_PATHS = "@executable_path/Frameworks";
 				LIBRARY_SEARCH_PATHS = "";
-				PRODUCT_BUNDLE_IDENTIFIER = "com.apple-plugins.AudioPluginPHASE-macOS";
 				PRODUCT_MODULE_NAME = AudioPluginPHASE;
 				PRODUCT_NAME = AudioPluginPHASE;
 				PROVISIONING_PROFILE_SPECIFIER = "";
@@ -786,7 +784,6 @@
 				INSTALL_PATH = /Plugins/iOS;
 				OTHER_CFLAGS = "";
 				OTHER_LDFLAGS = "";
-				PRODUCT_BUNDLE_IDENTIFIER = "com.apple-plugins.AudioPluginPHASE-visionOS";
 				PRODUCT_MODULE_NAME = AudioPluginPHASE;
 				PRODUCT_NAME = AudioPluginPHASE;
 				SDKROOT = xros;
@@ -815,7 +812,6 @@
 				INSTALL_PATH = /Plugins/iOS;
 				OTHER_CFLAGS = "";
 				OTHER_LDFLAGS = "";
-				PRODUCT_BUNDLE_IDENTIFIER = "com.apple-plugins.AudioPluginPHASE-visionOS";
 				PRODUCT_MODULE_NAME = AudioPluginPHASE;
 				PRODUCT_NAME = AudioPluginPHASE;
 				SDKROOT = xros;
@@ -870,7 +866,7 @@
 				);
 				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
 				MTL_FAST_MATH = YES;
-				PRODUCT_BUNDLE_IDENTIFIER = "com.apple-plugins.AudioPluginPHASE-Tests-iOS";
+				UPI_BUNDLE_NAME = "AudioPluginPHASE-Tests";
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SDKROOT = iphoneos;
 				SUPPORTS_MACCATALYST = NO;
@@ -922,7 +918,7 @@
 				);
 				MTL_ENABLE_DEBUG_INFO = NO;
 				MTL_FAST_MATH = YES;
-				PRODUCT_BUNDLE_IDENTIFIER = "com.apple-plugins.AudioPluginPHASE-Tests-iOS";
+				UPI_BUNDLE_NAME = "AudioPluginPHASE-Tests";
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SDKROOT = iphoneos;
 				SUPPORTS_MACCATALYST = NO;
@@ -979,7 +975,7 @@
 				);
 				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
 				MTL_FAST_MATH = YES;
-				PRODUCT_BUNDLE_IDENTIFIER = "com.apple-plugins.AudioPluginPHASE-Tests-macOS";
+				UPI_BUNDLE_NAME = "AudioPluginPHASE-Tests";
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SDKROOT = macosx;
 				SYSTEM_FRAMEWORK_SEARCH_PATHS = (
@@ -1030,7 +1026,7 @@
 				);
 				MTL_ENABLE_DEBUG_INFO = NO;
 				MTL_FAST_MATH = YES;
-				PRODUCT_BUNDLE_IDENTIFIER = "com.apple-plugins.AudioPluginPHASE-Tests-macOS";
+				UPI_BUNDLE_NAME = "AudioPluginPHASE-Tests";
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SDKROOT = macosx;
 				SYSTEM_FRAMEWORK_SEARCH_PATHS = (
@@ -1064,7 +1060,6 @@
 				INSTALL_PATH = /Plugins/iOS;
 				OTHER_CFLAGS = "";
 				OTHER_LDFLAGS = "";
-				PRODUCT_BUNDLE_IDENTIFIER = "com.apple-plugins.AudioPluginPHASE-tvOS";
 				PRODUCT_MODULE_NAME = AudioPluginPHASE;
 				PRODUCT_NAME = AudioPluginPHASE;
 				SDKROOT = appletvos;
@@ -1095,7 +1090,6 @@
 				INSTALL_PATH = /Plugins/iOS;
 				OTHER_CFLAGS = "";
 				OTHER_LDFLAGS = "";
-				PRODUCT_BUNDLE_IDENTIFIER = "com.apple-plugins.AudioPluginPHASE-tvOS";
 				PRODUCT_MODULE_NAME = AudioPluginPHASE;
 				PRODUCT_NAME = AudioPluginPHASE;
 				SDKROOT = appletvos;
@@ -1131,7 +1125,6 @@
 				INSTALL_PATH = /Plugins/iOS;
 				OTHER_CFLAGS = "";
 				OTHER_LDFLAGS = "";
-				PRODUCT_BUNDLE_IDENTIFIER = "com.apple-plugins.AudioPluginPHASE-iOS";
 				PRODUCT_MODULE_NAME = AudioPluginPHASE;
 				PRODUCT_NAME = AudioPluginPHASE;
 				SDKROOT = iphoneos;
@@ -1160,7 +1153,6 @@
 				INSTALL_PATH = /Plugins/iOS;
 				OTHER_CFLAGS = "";
 				OTHER_LDFLAGS = "";
-				PRODUCT_BUNDLE_IDENTIFIER = "com.apple-plugins.AudioPluginPHASE-iOS";
 				PRODUCT_MODULE_NAME = AudioPluginPHASE;
 				PRODUCT_NAME = AudioPluginPHASE;
 				SDKROOT = iphoneos;

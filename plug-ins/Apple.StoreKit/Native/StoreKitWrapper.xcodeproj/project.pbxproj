@@ -542,7 +542,6 @@
 					"@executable_path/Frameworks",
 					"@loader_path/Frameworks",
 				);
-				PRODUCT_BUNDLE_IDENTIFIER = "com.apple-plugins.StoreKitWrapper-visionOS";
 				PRODUCT_NAME = StoreKitWrapper;
 				PROVISIONING_PROFILE_SPECIFIER = "";
 				SDKROOT = xros;
@@ -577,7 +576,6 @@
 					"@executable_path/Frameworks",
 					"@loader_path/Frameworks",
 				);
-				PRODUCT_BUNDLE_IDENTIFIER = "com.apple-plugins.StoreKitWrapper-visionOS";
 				PRODUCT_NAME = StoreKitWrapper;
 				PROVISIONING_PROFILE_SPECIFIER = "";
 				SDKROOT = xros;
@@ -607,7 +605,6 @@
 				INSTALL_PATH = "$(LOCAL_LIBRARY_DIR)/Bundles";
 				MACOSX_DEPLOYMENT_TARGET = 12.0;
 				OTHER_SWIFT_FLAGS = "";
-				PRODUCT_BUNDLE_IDENTIFIER = "com.apple-plugins.StoreKitWrapper-macOS";
 				PRODUCT_NAME = StoreKitWrapper;
 				PROVISIONING_PROFILE_SPECIFIER = "";
 				SDKROOT = macosx;
@@ -634,7 +631,6 @@
 				INSTALL_PATH = "$(LOCAL_LIBRARY_DIR)/Bundles";
 				MACOSX_DEPLOYMENT_TARGET = 12.0;
 				OTHER_SWIFT_FLAGS = "";
-				PRODUCT_BUNDLE_IDENTIFIER = "com.apple-plugins.StoreKitWrapper-macOS";
 				PRODUCT_NAME = StoreKitWrapper;
 				PROVISIONING_PROFILE_SPECIFIER = "";
 				SDKROOT = macosx;
@@ -783,7 +779,6 @@
 					"@executable_path/Frameworks",
 					"@loader_path/Frameworks",
 				);
-				PRODUCT_BUNDLE_IDENTIFIER = "com.apple-plugins.StoreKitWrapper-iOS";
 				PRODUCT_NAME = StoreKitWrapper;
 				PROVISIONING_PROFILE_SPECIFIER = "";
 				SKIP_INSTALL = YES;
@@ -814,7 +809,6 @@
 					"@executable_path/Frameworks",
 					"@loader_path/Frameworks",
 				);
-				PRODUCT_BUNDLE_IDENTIFIER = "com.apple-plugins.StoreKitWrapper-iOS";
 				PRODUCT_NAME = StoreKitWrapper;
 				PROVISIONING_PROFILE_SPECIFIER = "";
 				SKIP_INSTALL = YES;
@@ -844,7 +838,6 @@
 					"@executable_path/Frameworks",
 					"@loader_path/Frameworks",
 				);
-				PRODUCT_BUNDLE_IDENTIFIER = "com.apple-plugins.StoreKitWrapper-tvOS";
 				PRODUCT_NAME = StoreKitWrapper;
 				PROVISIONING_PROFILE_SPECIFIER = "";
 				SDKROOT = appletvos;
@@ -876,7 +869,6 @@
 					"@executable_path/Frameworks",
 					"@loader_path/Frameworks",
 				);
-				PRODUCT_BUNDLE_IDENTIFIER = "com.apple-plugins.StoreKitWrapper-tvOS";
 				PRODUCT_NAME = StoreKitWrapper;
 				PROVISIONING_PROFILE_SPECIFIER = "";
 				SDKROOT = appletvos;

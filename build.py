@@ -30,6 +30,8 @@ argument_parser.add_argument("-p", "--plugin-list", dest="plugin_list", nargs='*
 argument_parser.add_argument("-m", "--platforms", dest="platform_list", nargs='*', default=[PlatformID.ALL], help=f"Selects the desired platforms to target when building native libraries. Possible values are: {PlatformID.IOS}, {PlatformID.IOS_SIMULATOR}, {PlatformID.MACOS}, {PlatformID.TVOS}, {PlatformID.TVOS_SIMULATOR}, {PlatformID.VISIONOS}, {PlatformID.VISIONOS_SIMULATOR}, {PlatformID.SIMULATORS}, {PlatformID.DEVICES} or {PlatformID.ALL}. Default is: {PlatformID.ALL}")
 argument_parser.add_argument("-b", "--build-action", dest="build_actions", nargs='*', default=[BuildActionID.BUILD, BuildActionID.PACK], help=f"Sets the build actions for the selected plug-ins. Possible values are: {BuildActionID.BUILD}, {BuildActionID.PACK}, {BuildActionID.NONE} or {BuildActionID.ALL}. Defaults are: {BuildActionID.BUILD}, {BuildActionID.PACK}")
 argument_parser.add_argument("-bc","--build-config", dest="build_config", default=ConfigID.ALL, help=f"Sets the build configuration to compile. Possible values are: {ConfigID.RELEASE}, {ConfigID.DEBUG}, or {ConfigID.ALL} which builds all other configs. Default is: {ConfigID.ALL}")
+argument_parser.add_argument("-X", "--xcodebuild-setting", dest="xcodebuild_settings", action="append", default=[], metavar="NAME=VALUE",
+                             help="Build setting passed through to every xcodebuild invocation; repeatable. Outranks the project and its xcconfig, so e.g. -X UPI_BUNDLE_PREFIX=com.example rebrands the native bundle identifiers without editing any file.")
 argument_parser.add_argument("-c", "--codesign-identity", dest="codesign_identity", default=str(), help=f"Signs compiled native libraries with provided code signing identity hash or prompts the user to select from a list of identities on the system when {CodeSignActionID.PROMPT} is passed.")
 argument_parser.add_argument("-u", "--unity-installation-root", dest="unity_installation_root", default="", help="Root path to search for Unity installations when building tests. Note: performs a full recursive search of the given directory.")
 argument_parser.add_argument("-o", "--output-path", dest="output_path", default=CTX.build_output_path, help=f"Build result path for final packages. Default: {CTX.build_output_path}")
@@ -367,6 +369,12 @@ def Main():
         xcode_version, xcode_build_number = toolchain.GetToolchainVersions()
         CTX.printer.MessageWithContext("Native library build using: ", f"Xcode {xcode_version} ({xcode_build_number})", "\n")
         CTX.printer.InfoMessage(f"If this is incorrect, please update your environment with {Printer.Bold('xcode-select')}. (Call \'{Printer.Bold('xcode-select -h')}\' from the command line for more info.)")
+
+        for setting in build_args.xcodebuild_settings:
+            if "=" not in setting:
+                CTX.printer.WarningMessage(f"Ignoring -X {setting}; expected NAME=VALUE.")
+                continue
+            CTX.xcodebuild_settings.append(setting)
 
         if len(build_args.codesign_identity) > 0:
             if build_args.codesign_identity == CodeSignActionID.PROMPT:

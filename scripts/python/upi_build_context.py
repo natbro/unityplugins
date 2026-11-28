@@ -42,6 +42,11 @@ class BuildContext:
         self.build_tests = False
         self.build_configs : dict[str, bool] = dict()
         self.codesign_hash = ""
+
+        # Extra 'SETTING=value' pairs appended to every xcodebuild invocation. A command-line setting outranks both the
+        # target's own build settings and its xcconfig, which is what makes UPI_BUNDLE_PREFIX overridable at build time
+        # without editing any project file.
+        self.xcodebuild_settings : list[str] = []
         
         # Output formatting
         self.printer : Printer = None
@@ -65,5 +70,6 @@ class BuildContext:
                 for config, config_enabled in self.build_configs.items():
                     if config_enabled:
                         command = ["xcodebuild", "-scheme", f"{scheme_prefix}{currBuildInfo.platform_root} - {config}", "-destination", f"{currBuildInfo.build_destination}", "clean", "build"]
+                        command.extend(self.xcodebuild_settings)
                         build_commands[platform][config] = command
         return build_commands

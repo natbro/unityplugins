@@ -49,3 +49,27 @@ IPHONEOS_DEPLOYMENT_TARGET = 15.0
 TVOS_DEPLOYMENT_TARGET = 15.0
 MACOSX_DEPLOYMENT_TARGET = 12.0
 XROS_DEPLOYMENT_TARGET = 1.0
+
+// Bundle identifiers
+// ------------------
+//
+// Composed from a prefix so that republishing these plug-ins under another identity is one build setting rather than
+// an edit to every target. Override at build time, which beats the default below:
+//
+//     xcodebuild UPI_BUNDLE_PREFIX=com.example ...
+//
+// A target that defines its own PRODUCT_BUNDLE_IDENTIFIER would win over this file, so none of them do. A target that
+// needs a different name sets UPI_BUNDLE_NAME instead, and still inherits the prefix.
+
+UPI_BUNDLE_PREFIX = com.apple-plugins
+UPI_BUNDLE_NAME = GameControllerWrapper
+
+UPI_BUNDLE_PLATFORM[sdk=iphoneos*] = iOS
+UPI_BUNDLE_PLATFORM[sdk=iphonesimulator*] = iOS
+UPI_BUNDLE_PLATFORM[sdk=appletvos*] = tvOS
+UPI_BUNDLE_PLATFORM[sdk=appletvsimulator*] = tvOS
+UPI_BUNDLE_PLATFORM[sdk=macosx*] = macOS
+UPI_BUNDLE_PLATFORM[sdk=xros*] = visionOS
+UPI_BUNDLE_PLATFORM[sdk=xrsimulator*] = visionOS
+
+PRODUCT_BUNDLE_IDENTIFIER = $(UPI_BUNDLE_PREFIX).$(UPI_BUNDLE_NAME)-$(UPI_BUNDLE_PLATFORM)

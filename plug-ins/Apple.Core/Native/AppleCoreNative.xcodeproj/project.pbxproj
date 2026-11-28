@@ -499,7 +499,6 @@
 					"@loader_path/Frameworks",
 				);
 				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
-				PRODUCT_BUNDLE_IDENTIFIER = "com.apple-plugins.AppleCoreNative-visionOS";
 				PRODUCT_NAME = AppleCoreNative;
 				SDKROOT = xros;
 				SKIP_INSTALL = YES;
@@ -529,7 +528,6 @@
 					"@loader_path/Frameworks",
 				);
 				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
-				PRODUCT_BUNDLE_IDENTIFIER = "com.apple-plugins.AppleCoreNative-visionOS";
 				PRODUCT_NAME = AppleCoreNative;
 				SDKROOT = xros;
 				SKIP_INSTALL = YES;
@@ -676,7 +674,6 @@
 					"@executable_path/Frameworks",
 					"@loader_path/Frameworks",
 				);
-				PRODUCT_BUNDLE_IDENTIFIER = "com.apple-plugins.AppleCoreNative-iOS";
 				PRODUCT_NAME = AppleCoreNative;
 				SDKROOT = iphoneos;
 				SKIP_INSTALL = YES;
@@ -705,7 +702,6 @@
 					"@executable_path/Frameworks",
 					"@loader_path/Frameworks",
 				);
-				PRODUCT_BUNDLE_IDENTIFIER = "com.apple-plugins.AppleCoreNative-iOS";
 				PRODUCT_NAME = AppleCoreNative;
 				SDKROOT = iphoneos;
 				SKIP_INSTALL = YES;
@@ -733,7 +729,6 @@
 					"@executable_path/Frameworks",
 					"@loader_path/Frameworks",
 				);
-				PRODUCT_BUNDLE_IDENTIFIER = "com.apple-plugins.AppleCoreNative-tvOS";
 				PRODUCT_NAME = AppleCoreNative;
 				SDKROOT = appletvos;
 				SKIP_INSTALL = YES;
@@ -761,7 +756,6 @@
 					"@executable_path/Frameworks",
 					"@loader_path/Frameworks",
 				);
-				PRODUCT_BUNDLE_IDENTIFIER = "com.apple-plugins.AppleCoreNative-tvOS";
 				PRODUCT_NAME = AppleCoreNative;
 				SDKROOT = appletvos;
 				SKIP_INSTALL = YES;
@@ -778,7 +772,6 @@
 				COMBINE_HIDPI_IMAGES = YES;
 				INFOPLIST_KEY_NSHumanReadableCopyright = "\"Copyright © 2021 - 2024 Apple, Inc. All rights reserved.\"";
 				INSTALL_PATH = "$(LOCAL_LIBRARY_DIR)/Bundles";
-				PRODUCT_BUNDLE_IDENTIFIER = "com.apple-plugins.AppleCoreNative-macOS";
 				PRODUCT_NAME = AppleCoreNativeMac;
 				SKIP_INSTALL = YES;
 				SWIFT_OBJC_BRIDGING_HEADER = AppleCoreNative/AppleCore_BridgingHeader.h;
@@ -795,7 +788,6 @@
 				COMBINE_HIDPI_IMAGES = YES;
 				INFOPLIST_KEY_NSHumanReadableCopyright = "\"Copyright © 2021 - 2024 Apple, Inc. All rights reserved.\"";
 				INSTALL_PATH = "$(LOCAL_LIBRARY_DIR)/Bundles";
-				PRODUCT_BUNDLE_IDENTIFIER = "com.apple-plugins.AppleCoreNative-macOS";
 				PRODUCT_NAME = AppleCoreNativeMac;
 				SKIP_INSTALL = YES;
 				SWIFT_OBJC_BRIDGING_HEADER = AppleCoreNative/AppleCore_BridgingHeader.h;
