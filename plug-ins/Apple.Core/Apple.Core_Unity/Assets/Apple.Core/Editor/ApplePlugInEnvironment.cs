@@ -731,7 +731,9 @@ namespace Apple.Core
     {
         public static string SourceNativeLibraryFolderName => "NativeLibraries~";
         public static string DestinationNativeLibraryFolderName => "ApplePluginLibraries";
-        public static string AppleUnityPackageIdentifier => "com.apple.unityplugin";
+        // A third literal copy of the package prefix used to live here. Nothing reads it, but it looked
+        // authoritative while being invisible to any rename, so it now defers to the one definition.
+        public static string AppleUnityPackageIdentifier => AppleUnityPackageIdentity.PackageNamePrefix;
         public static bool IsXcodeProjectGeneratedForMac => EditorUserBuildSettings.GetPlatformSettings("OSXUniversal", "CreateXcodeProject") == "true";
 
         /// <summary>
