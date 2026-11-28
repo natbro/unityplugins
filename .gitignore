@@ -5,7 +5,7 @@
 # Build Output
 Build/
 TestBuilds/
-scripts/python/__pycache__/
+**/__pycache__/
 **/.DS_Store
 **/.idea/*
 **/Temp/*
