@@ -23,6 +23,11 @@
             "displayName": "Apple.GameController Basics",
             "description": "Demo project highlighting functionality for the Apple.GameController plug-in.",
             "path": "Demos/Basics"
+        },
+        {
+            "displayName": "Kenney Input Glyphs",
+            "description": "CC0 controller glyph artwork (Kenney Input Prompts) for showing input prompts on platforms without SF Symbols.",
+            "path": "Samples~/Kenney Input Glyphs"
         }
     ]
 }
